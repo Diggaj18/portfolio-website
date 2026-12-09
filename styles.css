@@ -45,7 +45,7 @@ section { padding: clamp(4rem, 9vw, 10rem) var(--edge); overflow-wrap: anywhere;
 .intro { max-width: 49%; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, .statement, .email { font: italic 400 clamp(3rem, 7vw, 7rem)/1 var(--display); letter-spacing: -.045em; }
-h1 { font-size: clamp(4.2rem, 11vw, 12rem); margin: .12em 0 .16em; }
+h1 { font-size: clamp(4rem, 9vw, 10rem); margin: .12em 0 .16em; }
 .role { color: var(--accent); }
 .intro > p:last-child { font-size: clamp(1.15rem, 2.2vw, 2rem); }
 .browse { position: absolute; left: var(--edge); bottom: 1.5rem; }
@@ -53,7 +53,7 @@ h1 { font-size: clamp(4.2rem, 11vw, 12rem); margin: .12em 0 .16em; }
 @media (hover: hover) { .browse:hover span { transform: translateY(3px); } }
 #work, #about, #contact { background: rgb(22 23 21 / 94%); border-top: 1px solid var(--rule); }
 h2 { margin-bottom: .65em; }
-article { display: grid; grid-template-columns: 1fr 1fr auto; gap: 2rem; align-items: baseline; padding: 2rem 0; border-top: 1px solid var(--rule); }
+article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem; align-items: baseline; padding: 2rem 0; border-top: 1px solid var(--rule); }
 h3 { font: 400 clamp(1.5rem, 3vw, 3rem)/1.2 var(--display); font-style: italic; }
 article p, .social { color: var(--soft); }
 article a, .email { color: var(--accent); }
@@ -62,10 +62,15 @@ article a[href], .social a[href] { display: inline-flex; align-items: center; mi
 #about h2, #contact h2 { font: inherit; letter-spacing: normal; color: var(--soft); }
 .statement { max-width: 22ch; font-size: clamp(2.5rem, 5vw, 5.5rem); }
 .social { grid-column: 2; margin-top: 1rem; }
+.portrait { display: block; width: min(100%, 15rem); height: auto; margin: 1.2rem 0; }
+.email { align-self: start; font-size: clamp(1.55rem, 3.9vw, 4.5rem); }
+article p { max-width: 62ch; }
 @media (max-width: 700px) {
   header { min-height: 4rem; }
   .hero { min-height: max(36rem, calc(100svh - 4rem)); align-items: start; padding-top: 3rem; }
   .intro { max-width: 100%; }
+  .intro > p:last-child { max-width: 34ch; }
+  .portrait { width: 10rem; }
   article, #about, #contact { grid-template-columns: 1fr; gap: .65rem; }
   .social { grid-column: auto; }
 }
