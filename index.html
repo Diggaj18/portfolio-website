@@ -1,322 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diggaj Niraula — Renewable Energy Engineering</title>
-<meta name="description" content="Diggaj Niraula, M.Sc. Renewable Energy Engineering, Pulchowk Campus. Research on carbon pricing and Nepal's energy transition.">
-
-<!-- Open Graph / social preview. Drop a 1200x630 image at assets/og-cover.jpg -->
-<meta property="og:title" content="Diggaj Niraula — Renewable Energy Engineering">
-<meta property="og:description" content="Energy systems, carbon pricing, and the grid Nepal is actually building.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="assets/og-cover.jpg">
-<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="96x96">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,200..400&display=swap">
-
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js 'sha256-wYVxP1Z8ALbKuIGKlckHeWn3VPSsq/lgTVyGcLDmkc4='; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>Diggaj Niraula — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
-
-<a class="skip" href="#about">Skip to content</a>
-
-<!-- ============ FIXED 3D LAYER ============ -->
-<div class="stage" aria-hidden="true">
-  <canvas id="terrain"></canvas>
-  <div class="stage__fallback" id="stageFallback"></div>
-  <div class="grain"></div>
-</div>
-
-<!-- ============ TOP RAIL ============ -->
-<header class="rail">
-  <a class="rail__mark" href="#top">
-    <span class="rail__dot"></span>
-    Diggaj Niraula
-  </a>
-  <nav class="rail__nav">
-    <a href="#research">Research</a>
-    <a href="#work">Work</a>
-    <a href="#path">Path</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<!-- ============ ALTITUDE READOUT ============ -->
-<aside class="altitude" aria-hidden="true">
-  <span class="altitude__num" id="altNum">8848</span>
-  <span class="altitude__unit">m</span>
-  <span class="altitude__track"><i id="altBar"></i></span>
-</aside>
-
-<main id="top">
-
-  <!-- ---------- HERO ---------- -->
-  <section class="hero">
-    <div class="hero__type">
-      <h1 class="hero__name">
-        <span>Diggaj</span>
-        <span>Niraula</span>
-      </h1>
-      <p class="hero__line">
-        M.Sc. Renewable Energy Engineering, Pulchowk Campus. I work on how
-        carbon pricing behaves when the fuel base underneath it is still moving.
-      </p>
-    </div>
-
-    <div class="hud">
-      <div class="hud__row"><span>Kathmandu</span><b>27.7172&deg; N&nbsp; 85.3240&deg; E</b></div>
-      <div class="hud__row"><span>Local</span><b id="hudClock">--:--:--</b> <i>NPT +05:45</i></div>
-      <div class="hud__row"><span>Ridge scan</span><b id="hudScan">000%</b></div>
-    </div>
-
-    <div class="hero__cue" aria-hidden="true"><i></i></div>
-  </section>
-
-  <!-- ---------- ABOUT ---------- -->
-  <section class="section section--about" id="about">
-    <figure class="portrait">
-      <img src="assets/portrait.jpg" alt="Diggaj Niraula"
-           width="1000" height="1250" data-ph="portrait.jpg &middot; 4:5">
-      <figcaption>Pulchowk Campus, Lalitpur</figcaption>
-    </figure>
-
-    <div class="about__body">
-      <h2 class="h-section">Who is writing</h2>
-
-      <!-- EDIT: rewrite these three paragraphs in your own voice. -->
-      <p>
-        I grew up in a country that generates almost all of its electricity from
-        moving water, and still spends a large share of its foreign currency
-        importing fuel to cook with and drive on. That gap is the thing I keep
-        coming back to.
-      </p>
-      <p>
-        My work sits between energy systems modelling and fiscal policy. A carbon
-        tax is usually designed as if the fuel mix were fixed. In Nepal it is not:
-        households are moving off biomass, the transport fleet is beginning to
-        electrify, and the same tax rate produces a very different outcome in 2030
-        than it does today. I build models that let the base move.
-      </p>
-      <p>
-        Outside the modelling I do field assessment, technical writing, and the
-        unglamorous work of getting data out of institutions that were not
-        expecting to be asked for it.
-      </p>
-
-      <dl class="facts">
-        <div><dt>Based in</dt><dd>Kathmandu, Nepal</dd></div>
-        <div><dt>Reading</dt><dd>Energy economics, fiscal incidence</dd></div>
-        <div><dt>Working in</dt><dd>Python, LEAP, OSeMOSYS, Excel</dd></div>
-        <div><dt>Languages</dt><dd>Nepali, English, Hindi</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ---------- DUSK HINGE (day/night crossover happens here) ---------- -->
-  <section class="hinge" id="hinge">
-    <p class="hinge__line">
-      Nepal&rsquo;s grid runs on water.<br>
-      Its kitchens and its roads still run on carbon.
-    </p>
-  </section>
-
-  <!-- ---------- RESEARCH ---------- -->
-  <section class="section section--research" id="research">
-    <h2 class="h-section">Research</h2>
-
-    <article class="flagship">
-      <figure class="flagship__fig">
-        <img src="assets/research-carbon-tax.jpg"
-             alt="Model output: carbon tax revenue against a shifting fuel base"
-             width="1600" height="900" data-ph="research-carbon-tax.jpg &middot; 16:9">
-      </figure>
-      <div class="flagship__body">
-        <h3 class="flagship__title">Carbon taxation on a moving fuel base</h3>
-        <p class="lede">
-          Proposed under the DAAD Hi&#8209;Nepal exchange between the Center for
-          Energy Studies, IOE and the Institute for Technology and Resources
-          Management in the Tropics and Subtropics, TH&nbsp;K&ouml;ln.
-        </p>
-        <p>
-          Standard carbon-tax analysis assumes the taxed basket stays roughly
-          where it is. Nepal&rsquo;s does not. The same instrument has to be
-          evaluated against household fuel switching, transport electrification,
-          and an electricity system that is already close to zero-carbon &mdash;
-          which means the revenue base erodes exactly as the policy succeeds.
-        </p>
-        <p>
-          The work models that erosion explicitly, and asks what a rate schedule
-          has to look like if it is meant to stay fiscally coherent for fifteen
-          years rather than three.
-        </p>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <a class="home" href="#hero" aria-label="Diggaj Niraula, home"><span class="mark" aria-hidden="true">dn.</span><span class="wordmark">Diggaj Niraula</span></a>
+    <nav aria-label="Portfolio"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="role">Mechanical engineer <span>· Kathmandu, Nepal</span></p>
+        <h1 id="name">Diggaj <br>Niraula</h1>
+        <p class="tagline">I study how Nepal uses energy, from hospital wards to municipal waste systems.</p>
+        <a class="browse" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
       </div>
-    </article>
-
-    <ul class="threads">
-      <li>
-        <h4>Energy systems modelling</h4>
-        <p>Scenario construction for Nepal&rsquo;s demand side &mdash; cooking, transport, and industrial heat.</p>
-      </li>
-      <li>
-        <h4>Fiscal design for the transition</h4>
-        <p>Where carbon revenue lands, who carries it, and what happens to it when the base shrinks.</p>
-      </li>
-      <li>
-        <h4>Access and appliance uptake</h4>
-        <p>What actually moves a household off biomass, once the connection already exists.</p>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ---------- WORK ---------- -->
-  <section class="section section--work" id="work">
-    <h2 class="h-section">Selected work</h2>
-
-    <!-- EDIT: replace these three with your real projects. Structure stays. -->
-    <div class="plates">
-
-      <article class="plate" data-tilt>
-        <div class="plate__inner">
-          <figure class="plate__fig">
-            <img src="assets/project-01.jpg" alt="Project one"
-                 width="1500" height="1000" data-ph="project-01.jpg &middot; 3:2">
-          </figure>
-          <div class="plate__meta">
-            <h3>Demand-side scenario model, 2025</h3>
-            <p>
-              A bottom-up model of Nepali household energy demand out to 2045,
-              built to test how fast cooking-fuel substitution can plausibly move.
-            </p>
-            <p class="plate__tags">Python, LEAP, survey microdata</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="plate plate--offset" data-tilt>
-        <div class="plate__inner">
-          <figure class="plate__fig">
-            <img src="assets/project-02.jpg" alt="Project two"
-                 width="1500" height="1000" data-ph="project-02.jpg &middot; 3:2">
-          </figure>
-          <div class="plate__meta">
-            <h3>Solar PV feasibility assessment</h3>
-            <p>
-              Site survey, yield estimate and payback analysis for an
-              institutional rooftop installation in the Kathmandu valley.
-            </p>
-            <p class="plate__tags">PVsyst, field survey, financial modelling</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="plate" data-tilt>
-        <div class="plate__inner">
-          <figure class="plate__fig">
-            <img src="assets/project-03.jpg" alt="Project three"
-                 width="1500" height="1000" data-ph="project-03.jpg &middot; 3:2">
-          </figure>
-          <div class="plate__meta">
-            <h3>Fuel import exposure dashboard</h3>
-            <p>
-              Ten years of petroleum import volume and value against the
-              hydro build-out, assembled from public NOC and NEA reporting.
-            </p>
-            <p class="plate__tags">pandas, data cleaning, visualisation</p>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ---------- PATH (a real sequence, so dates lead) ---------- -->
-  <section class="section section--path" id="path">
-    <h2 class="h-section">Path</h2>
-    <ol class="path">
-      <li>
-        <span class="path__when">2026</span>
-        <div class="path__what">
-          <h3>Exchange semester &mdash; ITT, TH&nbsp;K&ouml;ln</h3>
-          <p>DAAD Hi&#8209;Nepal programme, hosted by the Institute for Technology and Resources Management in the Tropics and Subtropics. <em>[confirm status &amp; dates]</em></p>
-        </div>
-      </li>
-      <li>
-        <span class="path__when">2024&ndash;</span>
-        <div class="path__what">
-          <h3>M.Sc. Renewable Energy Engineering</h3>
-          <p>Center for Energy Studies, Institute of Engineering, Pulchowk Campus, Tribhuvan University.</p>
-        </div>
-      </li>
-      <li>
-        <span class="path__when">20XX</span>
-        <div class="path__what">
-          <h3>[Job title], [Organisation]</h3>
-          <p>[One sentence on what you were responsible for and what changed because of it.]</p>
-        </div>
-      </li>
-      <li>
-        <span class="path__when">20XX</span>
-        <div class="path__what">
-          <h3>B.E. [Discipline]</h3>
-          <p>[Institution, university].</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ---------- FIELD ---------- -->
-  <section class="section section--field" id="field">
-    <h2 class="h-section">Field</h2>
-    <div class="field">
-      <figure class="field__a">
-        <img src="assets/field-01.jpg" alt="Field work" width="1400" height="1000" data-ph="field-01.jpg &middot; 7:5">
-        <figcaption>[Caption &mdash; where, when]</figcaption>
+      <figure class="portrait-frame">
+        <img src="assets/diggaj-portrait.webp" alt="Diggaj Niraula" width="540" height="960" fetchpriority="high">
       </figure>
-      <figure class="field__b">
-        <img src="assets/field-02.jpg" alt="Field work" width="900" height="1200" data-ph="field-02.jpg &middot; 3:4">
-        <figcaption>[Caption]</figcaption>
-      </figure>
-      <figure class="field__c">
-        <img src="assets/field-03.jpg" alt="Field work" width="900" height="1200" data-ph="field-03.jpg &middot; 3:4">
-        <figcaption>[Caption]</figcaption>
-      </figure>
-      <figure class="field__d">
-        <img src="assets/field-04.jpg" alt="Field work" width="1400" height="1000" data-ph="field-04.jpg &middot; 7:5">
-        <figcaption>[Caption]</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ---------- CONTACT ---------- -->
-  <section class="section section--contact" id="contact">
-    <h2 class="contact__head">Get in touch</h2>
-    <p class="contact__note">
-      Open to research collaboration, graduate positions, and energy-policy work
-      in Nepal or abroad.
-    </p>
-
-    <ul class="links">
-      <li><a href="mailto:you@example.com"><span>Email</span><b>you@example.com</b></a></li>
-      <li><a href="https://www.linkedin.com/in/diggaj-niraula18/" target="_blank" rel="noopener"><span>LinkedIn</span><b>diggaj-niraula18</b></a></li>
-      <li><a href="https://github.com/yourhandle" target="_blank" rel="noopener"><span>GitHub</span><b>yourhandle</b></a></li>
-      <li><a href="assets/cv-diggaj-niraula.pdf" target="_blank" rel="noopener"><span>Curriculum vitae</span><b>PDF</b></a></li>
-    </ul>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <span>Diggaj Niraula</span>
-  <span>Kathmandu</span>
-  <span id="footYear">2026</span>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="script.js" defer></script>
+    </section>
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <section class="project" id="hospital-emissions" aria-labelledby="hospital-emissions-title">
+        <div class="project-copy">
+          <h3 id="hospital-emissions-title">Carbon footprints of six hospitals</h3>
+          <p>I assessed greenhouse gas emissions at six hospitals in Nepal, including emissions from refrigerants and waste, and identified ways each hospital could reduce its footprint.</p>
+        </div>
+        <div class="gallery" role="group" aria-label="Carbon footprints of six hospitals gallery"></div>
+      </section>
+      <section class="project" id="waste-to-energy" aria-labelledby="waste-to-energy-title">
+        <div class="project-copy">
+          <h3 id="waste-to-energy-title">Municipal waste to energy</h3>
+          <p>The Government of Nepal’s Alternative Energy Promotion Centre (AEPC) led this municipal waste-to-energy project. I assessed waste quantities and composition in the field and compared the financial viability of energy recovery options.</p>
+        </div>
+        <div class="gallery" role="group" aria-label="Municipal waste to energy gallery"></div>
+      </section>
+      <section class="project" id="carbon-pricing" aria-labelledby="carbon-pricing-title">
+        <div class="project-copy">
+          <h3 id="carbon-pricing-title">Nepal’s carbon pricing policy</h3>
+          <p>I compared carbon pricing approaches and helped turn the findings into policy options and consultation materials for a UNDP-supported assignment.</p>
+        </div>
+        <div class="gallery" role="group" aria-label="Nepal’s carbon pricing policy gallery"></div>
+      </section>
+      <section class="project" id="electric-steamer" aria-labelledby="electric-steamer-title">
+        <div class="project-copy">
+          <h3 id="electric-steamer-title">An electric momo steamer</h3>
+          <p>I designed, built and tested an insulated electric steamer to explore an alternative to LPG for commercial kitchens and reduce heat and steam losses.</p>
+        </div>
+        <div class="gallery" role="group" aria-label="An electric momo steamer gallery"></div>
+      </section>
+    </section>
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p class="statement">I’m a mechanical engineer studying renewable energy at Pulchowk Campus. At Multiscope Solution, I bring field observations and energy data into research on climate policy and investment in Nepal.</p>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <a class="email" href="mailto:diggajniraula360@gmail.com">diggajniraula360@gmail.com</a>
+      <div class="social"><a href="https://www.linkedin.com/in/diggaj-niraula18/">LinkedIn</a><a href="https://github.com/Diggaj18">GitHub</a></div>
+    </section>
+  </main>
 </body>
 </html>

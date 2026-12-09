@@ -1,4 +1,5 @@
 import { readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 function assert(condition, message) {
@@ -12,8 +13,15 @@ assert(csp, 'A Content Security Policy is required');
 for (const directive of ["default-src 'none'", "object-src 'none'", "script-src 'self'", "form-action 'none'"]) {
   assert(csp.includes(directive), 'Missing CSP directive: ' + directive);
 }
-const tags = html.match(/<script\b[^>]*>/gi) || [];
-assert(tags.every(tag => /\ssrc\s*=/.test(tag)), 'Inline script tag found');
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+for (const [, attributes, body] of scripts) {
+  if (/\ssrc\s*=/.test(attributes) && !body.trim()) continue;
+  assert(attributes.trim() === 'type="importmap"', 'Unexpected inline script');
+  const hash = createHash('sha256').update(body).digest('base64');
+  assert(csp.includes("'sha256-" + hash + "'"), 'Import map hash mismatch');
+  const { three } = JSON.parse(body).imports;
+  assert(/^https:\/\/cdn\.jsdelivr\.net\/npm\/three@\d+\.\d+\.\d+\/build\/three\.module\.min\.js$/.test(three), 'Pin Three.js to an exact version');
+}
 assert(!/\b(?:eval\s*\(|document\.write\s*\(|\.innerHTML\s*=)/.test(js), 'Potentially unsafe JavaScript sink found');
 
 const tracked = execFileSync('git', ['ls-files', '-z']).toString('utf8').split('\0').filter(Boolean);
