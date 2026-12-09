@@ -1,3 +1,4 @@
+import './scripts/gallery.js';
 import { startScene } from './scripts/scene.js';
 
 // Let the document paint before fetching the renderer.

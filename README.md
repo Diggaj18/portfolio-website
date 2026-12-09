@@ -34,3 +34,18 @@ Additional photographs are illustrative, not photographs of Diggaj's project sit
 Bruno Simon's https://bruno-simon.com/ informed the emphasis on continuous interaction and exploration. This portfolio uses an original particle-field and scroll-gallery implementation; it does not reproduce his driving world or use his code or assets.
 
 The original CNAME and favicon are preserved.
+
+### Project galleries
+
+Each project in Selected work has its own gallery. To add photos, upload optimized
+images to `assets/`, then add entries to that project's list in
+`scripts/project-photos.js`. The first entry is the cover. For example, after
+uploading a matching file, an entry could look like this:
+
+```js
+{ src: 'assets/waste-field-visit.webp', alt: 'Describe the activity visible in this photo' }
+```
+
+Each photo gets a thumbnail automatically. Add an optional `thumb` path to use
+a smaller image file. Empty galleries show three labeled photo spaces until you
+add the first photo.
