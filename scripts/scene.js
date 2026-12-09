@@ -17,7 +17,7 @@ function sculpture(T, compact) {
     pose.scale.set(0.59 + 0.11 * Math.sin(angle), 0.76, 1);
     pose.updateMatrix();
     rings.setMatrixAt(i, pose.matrix);
-    rings.setColorAt(i, color.setHex(i < count * 0.10 ? 0xe0ed72 : 0xdddcd0));
+    rings.setColorAt(i, color.setHex(i < count * 0.10 ? 0x155a87 : 0x7391a0));
   }
   return rings;
 }
@@ -75,7 +75,7 @@ export function startScene(T) {
     if (!w || !h) return;
     camera.aspect = w / h;
     const mobile = compact.matches;
-    camera.setViewOffset(w, h, w * (mobile ? 0 : -0.215), h * (mobile ? -0.13 : -0.035), w, h);
+    camera.setViewOffset(w, h, w * (mobile ? 0.22 : 0.30), h * (mobile ? -0.38 : -0.32), w, h);
     camera.updateProjectionMatrix();
     rings.scale.setScalar(Math.min(mobile ? 0.8 : 1.04, camera.aspect * (mobile ? 0.97 : 0.55)));
     renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
